@@ -13,8 +13,8 @@ export default function Zones() {
           layout="center"
           title="Năm zone concept, chọn khung hình bạn cần"
         />
-        <ZoneCarousel />
       </Container>
+      <ZoneCarousel />
       <Pricing />
     </section>
   )

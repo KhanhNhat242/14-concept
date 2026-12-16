@@ -1,9 +1,11 @@
 'use client'
 
 import Image from 'next/image'
-import { useState, type CSSProperties, type ReactNode } from 'react'
+import { useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { flushSync } from 'react-dom'
+import { buttonClass } from '@/components/ui/Button'
 import ContactLink from '@/components/ui/ContactLink'
-import { ArrowRight, ArrowUpRight } from '@/components/ui/Icons'
+import { ArrowRight, ArrowUpRight, ChevronDown } from '@/components/ui/Icons'
 import {
   availabilityLabels,
   backdrops,
@@ -28,48 +30,97 @@ const services: { id: ServiceFilter; label: string }[] = [
 const matchColor = (b: Backdrop, c: ColorFilter) => c === 'all' || b.kind === 'paper' || b.colorGroups.includes(c)
 const matchService = (b: Backdrop, s: ServiceFilter) => s === 'all' || b.availability.includes(s)
 
+/** Số mẫu hiện mỗi lượt: 3 hàng × 3 cột trên desktop */
+const PAGE_SIZE = 9
+
 export default function BackdropLibrary() {
   const [color, setColor] = useState<ColorFilter>('all')
   const [service, setService] = useState<ServiceFilter>('all')
-  const shown = backdrops.filter((b) => matchColor(b, color) && matchService(b, service))
+  const [limit, setLimit] = useState(PAGE_SIZE)
+  const listRef = useRef<HTMLUListElement>(null)
+  const matched = backdrops.filter((b) => matchColor(b, color) && matchService(b, service))
+  const shown = matched.slice(0, limit)
+
+  // Đổi bộ lọc thì quay về lượt đầu
+  const pickColor = (c: ColorFilter) => {
+    setColor(c)
+    setLimit(PAGE_SIZE)
+  }
+  const pickService = (s: ServiceFilter) => {
+    setService(s)
+    setLimit(PAGE_SIZE)
+  }
+
+  const showMore = () => {
+    const firstNew = shown.length
+    flushSync(() => setLimit(limit + PAGE_SIZE))
+    // Nút có thể biến mất sau khi bấm: đưa focus tới mẫu mới đầu tiên để bàn phím không bị lạc
+    listRef.current?.children[firstNew]?.querySelector('a')?.focus({ preventScroll: true })
+  }
 
   return (
-    <div>
-      <div className="mb-6 flex flex-col gap-4 lg:mb-8 lg:flex-row lg:items-center lg:justify-between">
-        <div role="group" aria-label="Lọc theo màu" className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 sm:mx-0 sm:flex-wrap sm:px-0">
+    <div className="lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:items-start lg:gap-8 xl:grid-cols-[17rem_minmax(0,1fr)] xl:gap-10">
+      {/* Bộ lọc: cột trái bám theo khi cuộn ở desktop, hai hàng chip cuộn ngang ở mobile */}
+      <div className="mb-6 flex flex-col gap-4 lg:sticky lg:top-24 lg:mb-0 lg:gap-7">
+        <FilterGroup label="Màu sắc">
           {colorGroups.map((g) => (
-            <Chip key={g.id} active={color === g.id} onClick={() => setColor(g.id)}>
+            <Chip key={g.id} active={color === g.id} onClick={() => pickColor(g.id)}>
               {g.dot && <span className="size-3 rounded-full ring-1 ring-charcoal/15" style={{ background: g.dot }} />}
               {g.label}
             </Chip>
           ))}
-        </div>
-        <div role="group" aria-label="Lọc theo dịch vụ" className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 sm:mx-0 sm:flex-wrap sm:px-0">
+        </FilterGroup>
+        <FilterGroup label="Dịch vụ">
           {services.map((s) => (
-            <Chip key={s.id} active={service === s.id} onClick={() => setService(s.id)} subtle>
+            <Chip key={s.id} active={service === s.id} onClick={() => pickService(s.id)} subtle>
               {s.label}
             </Chip>
           ))}
-        </div>
+        </FilterGroup>
       </div>
 
-      <p aria-live="polite" className="mb-4 text-sm text-ink-soft lg:mb-6">
-        Đang hiển thị <span className="font-semibold text-charcoal">{shown.length}</span> mẫu
-      </p>
-
-      {shown.length > 0 ? (
-        <ul key={`${color}-${service}`} className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-5 lg:gap-4 xl:gap-6">
-          {shown.map((b, i) => (
-            <li key={b.id} className="card-in flex" style={{ '--d': `${Math.min(i, 6) * 60}ms` } as CSSProperties}>
-              {b.kind === 'paper' ? <PaperCard b={b} /> : b.kind === 'canvas' ? <CanvasCard b={b} /> : <CarpetCard b={b} />}
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p className="rounded-md border border-dashed border-line px-6 py-14 text-center text-ink-soft">
-          Chưa có mẫu phù hợp bộ lọc này. Nhắn Zalo để nhận catalog đầy đủ.
+      <div>
+        <p aria-live="polite" className="mb-4 text-sm text-ink-soft lg:mb-5">
+          Đang hiển thị <span className="font-semibold text-charcoal">{shown.length}</span>
+          {shown.length < matched.length && ` / ${matched.length}`} mẫu
         </p>
-      )}
+
+        {shown.length > 0 ? (
+          <ul ref={listRef} key={`${color}-${service}`} className="grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-3 xl:gap-7">
+            {shown.map((b, i) => (
+              <li key={b.id} className="backdrop-item card-in flex" style={{ '--d': `${Math.min(i % PAGE_SIZE, 6) * 60}ms` } as CSSProperties}>
+                {b.kind === 'paper' ? <PaperCard b={b} /> : b.kind === 'canvas' ? <CanvasCard b={b} /> : <CarpetCard b={b} />}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="rounded-md border border-dashed border-line px-6 py-14 text-center text-ink-soft">
+            Chưa có mẫu phù hợp bộ lọc này. Nhắn Zalo để nhận catalog đầy đủ.
+          </p>
+        )}
+
+        {shown.length < matched.length && (
+          <div className="mt-8 flex justify-center lg:mt-10">
+            <button type="button" onClick={showMore} className={buttonClass('outline')}>
+              Xem thêm {Math.min(PAGE_SIZE, matched.length - shown.length)} mẫu
+              <ChevronDown className="size-4" />
+            </button>
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}
+
+function FilterGroup({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div role="group" aria-label={`Lọc theo ${label.toLowerCase()}`}>
+      <p aria-hidden className="mb-3 hidden border-b border-line pb-3 text-sm font-semibold lg:block">
+        {label}
+      </p>
+      <div className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 sm:mx-0 sm:flex-wrap sm:px-0 lg:flex-col lg:flex-nowrap lg:overflow-visible">
+        {children}
+      </div>
     </div>
   )
 }
@@ -104,8 +155,9 @@ function Chip({
 }
 
 /**
- * Khung thẻ sản phẩm: nhãn dịch vụ (trái) + mẫu màu (phải) ở trên, ảnh nằm lọt giữa nền trung tính,
- * thanh tên – mã – giá kèm nút tròn ở dưới. Thanh nằm ngoài ảnh để không che mặt thảm/phông.
+ * Khung thẻ sản phẩm: ảnh nằm lọt giữa nền trung tính, dưới là tên – mã – giá kèm nút tròn.
+ * Rê chuột (hoặc Tab tới nút): ảnh phóng ra kín khung và phần mô tả trượt ra dưới thẻ, đè lên hàng kế
+ * nên lưới không bị xô. Máy cảm ứng không có rê chuột thì mô tả luôn hiện. CSS: .backdrop-card trong globals.css.
  */
 function ProductCard({
   b,
@@ -119,7 +171,7 @@ function ProductCard({
   title: string
   sub: string
   price: string
-  /** Mẫu màu: trên góc thẻ ở màn hình lớn, trên góc ảnh ở thẻ hẹp */
+  /** Mẫu màu ở góc ảnh */
   swatches?: ReactNode
   children: ReactNode
 }) {
@@ -129,14 +181,13 @@ function ProductCard({
   const [amount, unit] = price.split('/')
 
   return (
-    <article className="group flex w-full flex-col rounded-md border border-line bg-cream p-2 transition-colors duration-200 hover:border-ink-soft/50 sm:p-3">
-
-      <div className="relative mx-auto my-3 aspect-4/5 w-full overflow-hidden rounded-sm sm:my-4 sm:w-5/6">
+    <article className="backdrop-card relative flex w-full flex-col rounded-md border border-line bg-cream">
+      <div className="backdrop-media relative aspect-4/5 overflow-hidden rounded-t-[5px] lg:aspect-square">
         {children}
-        {swatches && <div className="absolute right-2 bottom-2 flex -space-x-1.5 xl:hidden">{swatches}</div>}
+        {swatches && <div className="absolute right-[9%] bottom-[9%] flex -space-x-1.5">{swatches}</div>}
       </div>
 
-      <div className="flex flex-1 flex-col rounded-sm bg-paper p-3">
+      <div className="flex flex-1 flex-col p-3 sm:px-4">
         <h3 className="text-[0.9375rem] font-semibold sm:text-base">{nb(title)}</h3>
         <p className="mt-0.5 text-xs wrap-break-word text-ink-soft tabular-nums sm:text-[0.8125rem]">{sub}</p>
         <div className="mt-auto flex items-center justify-between gap-2 pt-2">
@@ -156,19 +207,22 @@ function ProductCard({
           )}
         </div>
       </div>
+
+      <div className="backdrop-detail px-3 pb-3 text-[0.8125rem] leading-relaxed sm:px-4 sm:pb-4 sm:text-sm">
+        <p className="text-ink-soft">{nb(b.description)}</p>
+        <p className="mt-2 font-medium">{b.availability.map((a) => availabilityLabels[a]).join(', ')}</p>
+      </div>
     </article>
   )
 }
 
-const photoClass =
-  'object-cover transition-transform duration-[1.2s] ease-(--ease-editorial) group-hover:scale-[1.04] motion-reduce:transform-none'
-const photoSizes = '(min-width: 1024px) 17vw, 45vw'
-const swatchClass = 'relative size-7 xl:size-6 min-[1400px]:size-7 overflow-hidden rounded-full ring-2 ring-cream'
+const photoSizes = '(min-width: 1024px) 26vw, (min-width: 768px) 30vw, 45vw'
+const swatchClass = 'relative size-7 overflow-hidden rounded-full ring-2 ring-cream'
 
 function PaperCard({ b }: { b: Extract<Backdrop, { kind: 'paper' }> }) {
   return (
     <ProductCard b={b} title={b.name} sub={`${b.colors.length} màu trơn tại studio`} price={formatPrice(b.price)}>
-      <div className="grid size-full grid-cols-4 gap-1">
+      <div className="backdrop-photo grid size-full grid-cols-4 gap-1">
         {b.colors.map((c) => (
           <span key={c} className="rounded-xs" style={{ background: c }} aria-hidden />
         ))}
@@ -193,7 +247,7 @@ function CanvasCard({ b }: { b: Extract<Backdrop, { kind: 'canvas' }> }) {
         </span>
       ))}
     >
-      <Image src={b.image} alt={`Mẫu chụp trên phông canvas ${b.name}`} fill sizes={photoSizes} className={photoClass} />
+      <Image src={b.image} alt={`Mẫu chụp trên phông canvas ${b.name}`} fill sizes={photoSizes} className="backdrop-photo object-cover object-top" />
     </ProductCard>
   )
 }
@@ -207,7 +261,7 @@ function CarpetCard({ b }: { b: Extract<Backdrop, { kind: 'carpet' }> }) {
       price={formatPrice(b.price, b.priceUnit)}
       swatches={<span className={swatchClass} style={{ background: b.swatch }} aria-hidden />}
     >
-      <Image src={b.image} alt={`${b.name} trải sàn trước phông trắng`} fill sizes={photoSizes} className={photoClass} />
+      <Image src={b.image} alt={`${b.name} trải sàn trước phông trắng`} fill sizes={photoSizes} className="backdrop-photo object-cover object-bottom" />
     </ProductCard>
   )
 }

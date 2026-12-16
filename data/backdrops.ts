@@ -22,6 +22,8 @@ export type CanvasBackdrop = {
   kind: 'canvas'
   id: string
   name: string
+  /** Mô tả ngắn, hiện khi rê chuột vào thẻ. Chỉ tả những gì thấy trong ảnh mẫu + thông tin đã xác nhận */
+  description: string
   codes: string[]
   colorGroups: ColorGroup[]
   price: number | null // TODO(data): giá thuê/bán từng set
@@ -34,6 +36,7 @@ export type CarpetBackdrop = {
   kind: 'carpet'
   id: string
   name: string
+  description: string
   size: string
   colorGroups: ColorGroup[]
   price: number
@@ -47,6 +50,7 @@ export type PaperBackdrop = {
   kind: 'paper'
   id: string
   name: string
+  description: string
   colors: string[]
   price: 0
   availability: Availability[]
@@ -58,10 +62,12 @@ const canvas = (
   set: string,
   codes: string[],
   groups: ColorGroup[],
+  description: string,
 ): CanvasBackdrop => ({
   kind: 'canvas',
   id: `set-${set}`,
   name: `Set ${set}`,
+  description,
   codes,
   colorGroups: groups,
   price: null,
@@ -70,10 +76,11 @@ const canvas = (
   swatches: [`/images/site/backdrops/set-${set}-a.jpg`, `/images/site/backdrops/set-${set}-b.jpg`],
 })
 
-const carpet = (key: string, label: string, swatch: string, groups: ColorGroup[]): CarpetBackdrop => ({
+const carpet = (key: string, label: string, swatch: string, groups: ColorGroup[], tone: string): CarpetBackdrop => ({
   kind: 'carpet',
   id: `carpet-${key}`,
   name: `Thảm ${label} 01`,
+  description: `Thảm màu ${tone} trải kín sàn trước phông. Thuê theo buổi khi chụp tại studio.`,
   size: '3,66m × 3m',
   colorGroups: groups,
   price: 200000,
@@ -96,17 +103,18 @@ export const backdrops: Backdrop[] = [
     kind: 'paper',
     id: 'paper',
     name: 'Phông giấy trơn',
+    description: 'Phông giấy trơn nhiều màu, dùng miễn phí khi thuê studio. Bảng màu được cập nhật liên tục.',
     colors: paperColors,
     price: 0,
     availability: ['studio-free'],
   },
-  canvas('041', ['W041', 'F041'], ['tim']),
-  canvas('024', ['14RED03'], ['do']),
-  canvas('023', ['IS492549876', '14WF004'], ['trang-xam', 'nau-be']),
-  canvas('015', ['IS628084940E', 'IS1023475798E'], ['nau-be', 'trang-xam']),
-  canvas('011', ['IS1088371160E'], ['do', 'tim']),
-  carpet('brown', 'Brown', '#584944', ['nau-be']),
-  carpet('beige', 'Beige', '#B69277', ['nau-be']),
-  carpet('red', 'Red', '#7A1A26', ['do']),
-  carpet('green', 'Green', '#2E5A31', ['xanh']),
+  canvas('041', ['W041', 'F041'], ['tim'], 'Vân loang từ tím nhạt sang tím mận, kèm một nền tím sẫm.'),
+  canvas('024', ['14RED03'], ['do'], 'Đỏ gạch và đỏ nâu trầm, vân loang nhẹ, làm nổi trang phục sáng màu.'),
+  canvas('023', ['IS492549876', '14WF004'], ['trang-xam', 'nau-be'], 'Nền trắng xám vệt sơn mộc, đi cùng mẫu vân gỗ ghép màu nâu.'),
+  canvas('015', ['IS628084940E', 'IS1023475798E'], ['nau-be', 'trang-xam'], 'Nâu be loang kiểu giấy cũ và xám than, hợp chân dung cổ điển.'),
+  canvas('011', ['IS1088371160E'], ['do', 'tim'], 'Nâu đỏ ánh tím, tối dần về nâu đen, cho khung hình trầm và sâu.'),
+  carpet('brown', 'Brown', '#584944', ['nau-be'], 'nâu trầm'),
+  carpet('beige', 'Beige', '#B69277', ['nau-be'], 'be sáng'),
+  carpet('red', 'Red', '#7A1A26', ['do'], 'đỏ đậm'),
+  carpet('green', 'Green', '#2E5A31', ['xanh'], 'xanh lá'),
 ]
