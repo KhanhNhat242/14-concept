@@ -141,10 +141,132 @@ footer :focus-visible,
 
 .hero-unveil {
   animation: hero-unveil 1.3s var(--ease-editorial) both;
+  animation-delay: var(--d, 0ms);
 }
 
 .hero-settle {
   animation: hero-settle 2.4s var(--ease-editorial) both;
+}
+
+/* Ảnh hero nổi bồng bềnh như trên mặt nước: nhấp nhô và lắc chạy lệch nhịp nhau.
+   Dùng thuộc tính translate/rotate riêng nên chạy song song được với hero-unveil. */
+@keyframes water-bob {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  25% {
+    translate: 4px -11px;
+  }
+  50% {
+    translate: 0 0;
+  }
+  75% {
+    translate: -4px 9px;
+  }
+}
+
+@keyframes water-sway {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  25% {
+    rotate: 1.1deg;
+  }
+  75% {
+    rotate: -1.1deg;
+  }
+}
+
+.hero-float {
+  animation:
+    hero-unveil 1.3s var(--ease-editorial) var(--d, 0ms) both,
+    water-bob var(--bob, 6s) ease-in-out calc(var(--d, 0ms) + 900ms) infinite,
+    water-sway var(--sway, 9s) ease-in-out calc(var(--d, 0ms) + 900ms) infinite;
+}
+
+/* ===== Chữ khối 3D (components/ui/DepthText.tsx) ===== */
+.depth-text {
+  display: block;
+  width: fit-content;
+  isolation: isolate;
+}
+
+.depth-text-stage {
+  position: relative;
+  display: block;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.depth-text-layer,
+.depth-text-face {
+  display: block;
+  backface-visibility: hidden;
+}
+
+.depth-text-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.depth-text-face {
+  position: relative;
+  transform: translateZ(0.6px);
+}
+
+/* ===== Vệt sáng lướt qua chữ (theo ShinyText của React Bits, viết lại bằng CSS) =====
+   Vệt rộng 40% khối chữ, mép mềm 80%, nghiêng 120deg, chạy phải → trái mỗi 2 giây.
+   Đổi màu/tốc độ tại chỗ dùng bằng --shine-base, --shine-color, --shine-speed. */
+@property --shine-pos {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 122%;
+}
+
+@keyframes shiny-sweep {
+  from {
+    --shine-pos: 122%;
+  }
+  to {
+    --shine-pos: -22%;
+  }
+}
+
+@media (forced-colors: none) {
+  .shiny-text {
+    --shine-base: var(--color-charcoal);
+    --shine-color: var(--color-gold);
+    --shine-35: color-mix(in srgb, var(--shine-color) 35%, var(--shine-base));
+    --shine-65: color-mix(in srgb, var(--shine-color) 65%, var(--shine-base));
+    display: block;
+    width: fit-content;
+    /* chừa chỗ cho nét dưới của g, ạ: nền chỉ tô trong khung này */
+    padding-bottom: 0.12em;
+    margin-bottom: -0.12em;
+    background-image: linear-gradient(
+      120deg,
+      var(--shine-base) calc(var(--shine-pos) - 20%),
+      var(--shine-35) calc(var(--shine-pos) - 13.6%),
+      var(--shine-65) calc(var(--shine-pos) - 10.4%),
+      var(--shine-color) calc(var(--shine-pos) - 4%),
+      var(--shine-color) calc(var(--shine-pos) + 4%),
+      var(--shine-65) calc(var(--shine-pos) + 10.4%),
+      var(--shine-35) calc(var(--shine-pos) + 13.6%),
+      var(--shine-base) calc(var(--shine-pos) + 20%)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shiny-sweep var(--shine-speed, 2s) cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  }
+
+  .shiny-text ::selection {
+    -webkit-text-fill-color: var(--color-cream);
+  }
 }
 
 /* Lọc lại lưới (zone / phông nền): thẻ mới hiện dần */
@@ -182,6 +304,88 @@ footer :focus-visible,
 .check-pop {
   animation: check-pop 0.36s var(--ease-editorial) both;
   animation-delay: var(--d, 0ms);
+}
+
+/* ===== Carousel 5 zone (F-01): thẻ ghim, thẻ sau trượt lên phủ thẻ trước =====
+   --in: tiến độ thẻ trượt vào, --out: tiến độ bị thẻ sau phủ (0 → 1, ghi bởi ZoneCarousel) */
+.zone-stack {
+  --pin-top: calc(64px + 0.75rem);
+  --pin-height: calc(100svh - 64px - 1.5rem);
+}
+
+.zone-slide {
+  height: max(34rem, calc(100svh - 64px - 1.5rem));
+}
+
+.zone-slide + .zone-slide {
+  margin-top: 1rem;
+}
+
+.zone-index {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .zone-stack {
+    --pin-top: calc(72px + 1.25rem);
+    --pin-height: calc(100svh - 72px - 2.5rem);
+  }
+}
+
+/* Chỉ ghim khi màn hình đủ cao để thấy trọn thẻ (điện thoại xoay ngang thì xếp dọc bình thường) */
+@media (min-height: 600px), (min-height: 540px) and (max-width: 1023px) {
+  .zone-slide,
+  .zone-pin {
+    position: sticky;
+    top: var(--pin-top);
+    height: var(--pin-height);
+  }
+
+  /* Khoảng dừng: thẻ đứng yên một nhịp trước khi thẻ sau trượt lên */
+  .zone-slide + .zone-slide {
+    margin-top: 28svh;
+  }
+
+  .zone-stack > ol::after {
+    content: '';
+    display: block;
+    height: 20svh;
+  }
+
+  .zone-index {
+    display: block;
+  }
+}
+
+@media (min-height: 600px) and (prefers-reduced-motion: no-preference),
+  (min-height: 540px) and (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+  .zone-card {
+    transform-origin: center top;
+    transform: scale(calc(1 - 0.07 * var(--out, 0)));
+  }
+
+  /* Lớp tối dần khi bị phủ */
+  .zone-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--color-charcoal);
+    opacity: calc(0.45 * var(--out, 0));
+    pointer-events: none;
+  }
+
+  .zone-photo {
+    transform: scale(calc(1.22 - 0.22 * var(--in, 1)));
+  }
+
+  .zone-copy > * {
+    opacity: clamp(0, calc((var(--in, 1) - 0.45) * 2.2), 1);
+    transform: translateY(calc((1 - var(--in, 1)) * 5rem));
+  }
+
+  .zone-copy > :last-child {
+    transform: translateY(calc((1 - var(--in, 1)) * 9rem));
+  }
 }
 
 /* ===== animation khi cuộn ===== */
@@ -287,7 +491,7 @@ footer :focus-visible,
   animation: lightbox-fade 0.3s ease-out;
 }
 
-/* Accordion FAQ dùng <details>: xoay dấu + khi mở */
+/* Accordion FAQ dùng <details>: dấu + xoay thành × khi mở */
 details[open] .faq-icon {
   transform: rotate(45deg);
 }
@@ -330,8 +534,10 @@ details > summary::-webkit-details-marker {
   .hero-rise,
   .hero-settle,
   .hero-unveil,
+  .hero-float,
   .card-in,
-  .check-pop {
+  .check-pop,
+  .shiny-text {
     animation: none;
   }
 }

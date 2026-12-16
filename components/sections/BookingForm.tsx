@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import { useEffect, useMemo, useState } from 'react'
-import { DatePicker, Form, Input, InputNumber } from 'antd'
+import { Checkbox, DatePicker, Form, Input, InputNumber } from 'antd'
 import type { Dayjs } from 'dayjs'
 import dayjs from 'dayjs'
 import { buttonClass } from '@/components/ui/Button'
@@ -15,6 +15,7 @@ import { getLastSelectedZone, SELECT_ZONE_EVENT } from '@/lib/booking-events'
 import { formatDecimal, formatPrice, formatVND } from '@/lib/format'
 import { hourLabel, mockBookedHours, mockCloseHour, mockSlots } from '@/lib/mock-availability'
 import { track, trackContact } from '@/lib/pixel'
+import { nb } from '@/lib/typography'
 
 type Slot = { start: number | null; hours: number }
 
@@ -26,6 +27,7 @@ type Values = {
   name: string
   phone: string
   note?: string
+  consent: boolean
 }
 
 const capitalize = (t: string) => t.charAt(0).toUpperCase() + t.slice(1)
@@ -359,8 +361,25 @@ export default function BookingForm() {
         </Form.Item>
       </div>
 
+      <Form.Item
+        name="consent"
+        valuePropName="checked"
+        rules={[
+          {
+            validator: (_, checked: boolean | undefined) =>
+              checked
+                ? Promise.resolve()
+                : Promise.reject(new Error('Vui lòng đồng ý để 14 Concept liên hệ xác nhận lịch')),
+          },
+        ]}
+      >
+        <Checkbox className="min-h-11 items-center! [&_.ant-checkbox]:border-ink-soft!">
+          {nb(`Tôi đồng ý để ${site.name} liên hệ xác nhận lịch; thông tin được bảo mật.`)}
+        </Checkbox>
+      </Form.Item>
+
       {/* Tóm tắt + gửi */}
-      <div data-hide-fab className="mt-2 flex flex-col gap-5 border-t border-line pt-6 lg:flex-row lg:items-end lg:justify-between">
+      <div data-hide-fab className="mt-8 flex flex-col gap-5 border-t border-line pt-6 lg:flex-row lg:items-end lg:justify-between">
         <dl className="grid grid-cols-2 gap-x-6 gap-y-3 text-sm sm:grid-cols-3">
           <div>
             <dt className="text-sm text-ink-soft">Zone</dt>
@@ -391,23 +410,6 @@ export default function BookingForm() {
         </button>
       </div>
 
-      {/* Hàng tin cậy: chỉ số liệu thật, không khan hiếm giả */}
-      <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-xs text-ink-soft sm:text-sm">
-        <li className="flex items-center gap-1.5">
-          <Star className="size-4 text-wood" aria-hidden />
-          <span>
-            <span className="font-semibold text-charcoal">{formatDecimal(site.rating.score)}</span> · {site.rating.count} đánh giá Google
-          </span>
-        </li>
-        <li className="flex items-center gap-1.5">
-          <Check className="size-4 text-wood" aria-hidden />
-          Gửi yêu cầu miễn phí, chưa cần thanh toán
-        </li>
-        <li className="flex items-center gap-1.5">
-          <Check className="size-4 text-wood" aria-hidden />
-          Studio gọi lại xác nhận lịch
-        </li>
-      </ul>
     </Form>
   )
 }

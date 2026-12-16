@@ -6,7 +6,7 @@ export const usps: { icon: UspIcon; title: string; body: string }[] = [
   {
     icon: 'zones',
     title: '5 zone đa phong cách, 2 cơ sở',
-    body: 'Vô cực, gỗ ấm, cửa kính, ánh sáng tự nhiên. Zone 1–3 ở Tân Bình, Zone 4–5 ở Quận 10 (cũ).',
+    body: 'Vô cực, gỗ ấm, cửa kính, ánh sáng tự nhiên. Zone\u00a01–\u20603 ở Tân Bình, Zone\u00a04–\u20605 ở Quận 10 (cũ).',
   },
   {
     icon: 'canvas',

@@ -54,7 +54,7 @@ export default function Home() {
         <Usp />
         <Zones />
         <Backdrops />
-        <Lookbook />
+        {/* <Lookbook /> */}
         <ReviewsFaq />
         <Booking />
         <Locations />

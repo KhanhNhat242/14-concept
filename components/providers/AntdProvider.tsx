@@ -29,6 +29,7 @@ export default function AntdProvider({ children }: { children: ReactNode }) {
         },
         components: {
           Form: { labelColor: colors.charcoal, itemMarginBottom: 20, verticalLabelPadding: '0 0 8px' },
+          Checkbox: { controlInteractiveSize: 22 },
           DatePicker: { activeBorderColor: colors.navy, hoverBorderColor: colors.wood },
           Input: { activeBorderColor: colors.navy, hoverBorderColor: colors.wood },
           InputNumber: { activeBorderColor: colors.navy, hoverBorderColor: colors.wood },

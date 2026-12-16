@@ -21,9 +21,8 @@ export const locations: Location[] = [
     shortName: 'Tân Bình',
     zones: 'Zone 1 – 3',
     // TODO(data): số nhà, tên đường cơ sở Tân Bình
-    address: null,
-    // TODO(data): link Google Maps hiện có là của cơ sở nào? Gắn đúng vào đây
-    mapUrl: null,
+    address: '1 Vân Côi, Tân Sơn Nhất',
+    mapUrl: 'https://maps.app.goo.gl/2U32UTM6r3k3zGgn6',
     // TODO(data): xác nhận cơ sở nào có chỗ đậu ô tô
     parking: null,
     image: '/images/site/locations/tan-binh.jpg',
@@ -33,9 +32,8 @@ export const locations: Location[] = [
     name: 'Cơ sở Quận 10 (cũ)',
     shortName: 'Quận 10 (cũ)',
     zones: 'Zone 4 – 5',
-    // TODO(data): số nhà, tên đường cơ sở Quận 10 (cũ)
-    address: null,
-    mapUrl: null,
+    address: '19 Trường Sơn, Cư xá Bắc Hải',
+    mapUrl: 'https://maps.app.goo.gl/xGCMPnyhBQuGCpT37',
     parking: null,
     image: '/images/site/locations/quan-10.jpg',
   },

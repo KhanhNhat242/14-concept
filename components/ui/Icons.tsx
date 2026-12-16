@@ -39,10 +39,12 @@ export const Messenger = (p: P) => (
   </svg>
 )
 
+/** Chữ "Zalo" chiếm trọn bề ngang khung để còn đọc rõ ở cỡ 24–32px (không lồng trong bong bóng) */
 export const Zalo = (p: P) => (
-  <svg {...base({ ...p, viewBox: '0 0 48 48', fill: 'currentColor', stroke: 'none' })}>
-    <path d="M24 4C12.4 4 3 12.2 3 22.4c0 5.8 3 11 7.8 14.4-.3 2.4-1.4 4.6-3.2 6.2 3.6.3 7.1-.8 9.9-2.9 2.1.6 4.3.9 6.5.9 11.6 0 21-8.2 21-18.4S35.6 4 24 4Z" opacity=".16" />
-    <path d="M13 18.5h8.2l-8.4 10.4H21M24.2 22.2v6.7m0-6.7c.8-.9 4.5-1.4 4.5 3.3s-3.6 4.2-4.5 3.4m8.6-11.4V29m4.7-3.3a3.3 3.3 0 1 1-6.6 0 3.3 3.3 0 0 1 6.6 0Z" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+  <svg {...base({ ...p, viewBox: '0 0 48 48', strokeWidth: 3.4 })}>
+    <path d="M2.5 15.5h9.6L2.5 32h9.6M25.6 21.6V32M31 13.5V32" />
+    <circle cx="20.6" cy="26.8" r="5" />
+    <circle cx="40.6" cy="26.8" r="5" />
   </svg>
 )
 
@@ -74,6 +76,12 @@ export const Check = (p: P) => (
 export const Plus = (p: P) => (
   <svg {...base(p)}>
     <path d="M12 5v14M5 12h14" />
+  </svg>
+)
+
+export const ChevronDown = (p: P) => (
+  <svg {...base(p)}>
+    <path d="m6 9.5 6 6 6-6" />
   </svg>
 )
 

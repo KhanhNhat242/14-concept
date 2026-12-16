@@ -12,7 +12,7 @@ const items: { channel: ContactChannel; label: string; href: string; external?: 
 ]
 
 const icon = (c: ContactChannel) =>
-  c === 'zalo' ? <Zalo className="size-7" /> : c === 'messenger' ? <Messenger className="size-6" /> : <Phone className="size-5" />
+  c === 'zalo' ? <Zalo className="size-8" /> : c === 'messenger' ? <Messenger className="size-6" /> : <Phone className="size-5" />
 
 /**
  * F-07: cụm 3 nút Zalo / Messenger / Gọi ghim góc phải dưới.

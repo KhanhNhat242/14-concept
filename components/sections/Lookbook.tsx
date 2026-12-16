@@ -16,7 +16,7 @@ export default function Lookbook() {
   const zones = new Set(lookbookShots.map((s) => s.zone)).size
 
   return (
-    <section aria-labelledby="lookbook-title" className="bg-cream py-16 lg:py-26">
+    <section aria-labelledby="lookbook-title" className="bg-cream py-8 lg:py-12">
       <Container>
         <SectionHeading
           id="lookbook-title"

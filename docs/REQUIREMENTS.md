@@ -44,7 +44,7 @@
 | Người liên hệ | Lê Ngọc Thanh Phong | Thông tin nội bộ, **không hiển thị trên web** trừ khi khách yêu cầu |
 | SĐT / Zalo | **0899 473 747** | `tel:+84899473747` · `https://zalo.me/0899473747` |
 | Facebook Page | https://www.facebook.com/14concept | Messenger: `https://m.me/14concept` 💡 (cần kiểm tra username page) |
-| Google Maps | https://maps.app.goo.gl/Pt3ax7mKFaGuYLKf7 | Link này là 1 điểm; địa chỉ thứ 2 ⚠️ chưa có link |
+| Google Maps | https://maps.app.goo.gl/Pt3ax7mKFaGuYLKf7 | Link chung. ✅ Link từng cơ sở: Tân Bình https://maps.app.goo.gl/2U32UTM6r3k3zGgn6 · Quận 10 (cũ) https://maps.app.goo.gl/xGCMPnyhBQuGCpT37 |
 | Website hiện tại | Chưa có | |
 | Ngôn ngữ website | **Tiếng Việt** (chỉ một ngôn ngữ) | |
 
@@ -53,7 +53,7 @@
 | Cơ sở | Zone | Khu vực | Địa chỉ chi tiết |
 |---|---|---|---|
 | Cơ sở 1 | Zone 1, Zone 2, Zone 3 | Tân Bình | ⚠️ Chưa có số nhà / tên đường |
-| Cơ sở 2 | Zone 4, Zone 5 | Quận 10 (cũ) | ⚠️ Chưa có số nhà / tên đường |
+| Cơ sở 2 | Zone 4, Zone 5 | Quận 10 (cũ) | ✅ 19 Trường Sơn, Cư xá Bắc Hải |
 
 > "Quận 10 cũ": tên quận theo địa giới hành chính trước khi sắp xếp. Khi hiển thị địa chỉ phải ghi đúng như khách cung cấp (tên phường/xã mới nếu có) và có thể kèm "(Quận 10 cũ)" cho dễ tìm.
 
@@ -180,10 +180,10 @@ Mã navy/nâu gỗ có thể chỉnh lại theo ảnh studio thật khi tải đ
 |---|---|---|---|
 | Chính | **Swiss Modernism 2.0** | Khung toàn site: lưới 12 cột, bước khoảng cách 8px, thứ bậc chữ chặt, một màu nhấn (navy) | |
 | Chính (chỉ hero / đầu trang zone) | **Exaggerated Minimalism** | Hero: chữ cực lớn, tracking âm, khoảng trắng rộng, ảnh tràn | Không áp cho form, bảng giá, thư viện phông |
-| Theo khối | **Editorial Grid / Magazine** | Khối "Khách đã chụp" (F-08), gallery zone | Không áp cho thư viện phông F-04 |
+| Theo khối | **Editorial Grid / Magazine** | Hero (collage 3 ảnh), 6 điểm mạnh (dải ảnh cắt chéo), khối "Khách đã chụp" (F-08), gallery zone | Không áp cho thư viện phông F-04 |
 | Bổ trợ | **Conversion-Optimized** | Đặt lịch, bảng giá, combo, nút "Đặt zone này", các điểm bắn Pixel | **Cấm** đếm ngược, "chỉ còn X slot" hay khan hiếm giả |
 | Bổ trợ | **Social Proof** | Badge 4,7★ · 31 đánh giá, Blanke – Lookbook 34, "sạch sẽ, nhiệt tình, nhiều concept" | Chỉ số liệu tổng + link Google Maps, không trích lời gắn tên người |
-| Bổ trợ | **Bento Box Grid** | 6 điểm mạnh, tổng quan 5 zone nhóm theo 2 cơ sở | Bo góc theo R4 (6px), không dùng 16–24px của bento mặc định |
+| Bổ trợ | **Bento Box Grid** | Dự phòng: hiện không khối nào dùng (6 điểm mạnh và 5 zone đã đổi bố cục 16/12/2026) | Bo góc theo R4 (6px), không dùng 16–24px của bento mặc định |
 | Bổ trợ | **Micro-interactions** | Lịch trống, chip lọc phông, form, nút nổi | Chip màu luôn có tên bằng chữ |
 | Nền tảng | **Accessible & Ethical** | Toàn site: vùng chạm 44px, label, focus rõ, reduced motion | NF-04 |
 
@@ -207,7 +207,7 @@ Mỗi chức năng có mã `F-xx`. Code và commit/PR liên quan phải nhắc m
 |---|---|---|---|
 | **F-01** | Trang từng zone | Mỗi zone có: **ảnh, diện tích, ánh sáng, giá/giờ, địa chỉ** | Route động theo slug zone; gallery ảnh; nút "Đặt zone này" |
 | **F-02** | Lịch trống | Xem khung giờ còn trống theo zone/ngày | Demo: dữ liệu giả lập, ghi rõ trong code là mock |
-| **F-03** | Form đặt lịch theo giờ/ngày | Trường: **chọn zone, ngày, khung giờ, số người, ghi chú** | Thêm bắt buộc: họ tên, SĐT/Zalo. Demo: không cần backend thật, gửi xong hiện xác nhận và mở Zalo/Messenger kèm nội dung |
+| **F-03** | Form đặt lịch theo giờ/ngày | Trường: **chọn zone, ngày, khung giờ, số người, ghi chú** | Thêm bắt buộc: họ tên, SĐT/Zalo, ô đồng ý cho liên hệ xác nhận lịch. Demo: không cần backend thật, gửi xong hiện xác nhận và mở Zalo/Messenger kèm nội dung |
 | **F-04** | Thư viện phông nền / thảm | **Lọc theo màu**, mỗi item có **mã và giá** | Gồm phông giấy (miễn phí), phông canvas (20+), thảm màu 3,66×3m; phân biệt thuê tại studio / bán / thuê toàn quốc |
 | **F-05** | Bảng giá + gói combo | Bảng giá zone; **combo (giờ + makeup)** | Thể hiện ưu đãi "tặng 1 giờ makeup khi book từ 2 giờ" |
 | **F-06** | Bản đồ 2 địa điểm | **Chỉ đường, chỗ đậu xe** | Nhúng Google Maps cho từng cơ sở + nút "Chỉ đường" |
@@ -304,7 +304,7 @@ Giá trị đã xác nhận phải nhập đúng: Zone 1 `pricePerHour: 200000`;
 Khi chưa có, **không tự bịa**. Hiển thị placeholder trung tính ("Liên hệ", "Đang cập nhật") và đánh dấu `TODO(data)` trong code.
 
 1. Hạn giao demo; mức ưu tiên; khách đã đồng ý xem demo chưa.
-2. Địa chỉ đầy đủ 2 cơ sở + link Google Maps cho cơ sở thứ 2 (link hiện có là của cơ sở nào?).
+2. Địa chỉ đầy đủ cơ sở Tân Bình (cơ sở Quận 10 đã có ✅; link Google Maps từng cơ sở đã có ✅).
 3. Giá/giờ của Zone 2, 3, 4, 5; có giá khác theo khung giờ/ngày cuối tuần không.
 4. Phong cách, diện tích, ánh sáng của từng zone (zone nào là vô cực, gỗ ấm, cửa kính…).
 5. Giờ mở cửa (nằm trong Google Doc nội dung).
@@ -342,3 +342,27 @@ Khi chưa có, **không tự bịa**. Hiển thị placeholder trung tính ("Li�
 | 15/12/2026 | Dev | Dựng landing page 1 trang (9 section). Bổ sung dữ liệu đọc từ ảnh khách gửi: phong cách từng zone, mã 5 set canvas, 4 mẫu thảm, 17 màu phông giấy. Ảnh đã xử lý nằm ở `public/images/site/` (ảnh gốc giữ nguyên ở `public/images/library/`) |
 | 15/12/2026 | Dev | Chốt bảng màu 6.1 (CTA navy `#1F2F4F`, chữ gỗ dùng `wood-deep`) và hệ style 6.2 (Swiss 2.0 + Exaggerated Minimalism cho hero + Editorial/Bento/Conversion/Social Proof/Micro-interactions). Áp dụng cho cả 9 section |
 | 15/12/2026 | Dev | Tinh chỉnh chống "AI slop": bỏ số thứ tự/nhãn in hoa ở tiêu đề section, bỏ dải chỉ số và thẻ kính ở hero, bỏ icon trang trí ở USP, bỏ bản đồ minh họa (thay bằng 2 thẻ cơ sở có ảnh), bỏ thanh tiến trình form và danh sách bước trùng lặp; số 4,7 không lặp trong cùng một khối. Favicon mới cắt chữ "14" từ logo gốc (`app/icon.png`, `app/apple-icon.png`, `app/favicon.ico`). Không đổi phạm vi |
+| 16/12/2026 | Dev | Theo ảnh mẫu người dùng gửi (F-11): hero đổi sang collage 3 ảnh so le, tiêu đề 3 dòng lệch nhau đè lên ảnh, chữ số "1" "4" trang trí; khối 6 điểm mạnh đổi từ bento sang dải ảnh màu cắt chéo + cột nội dung + thanh vát 3 đoạn. Giữ font sans và bảng màu. Không đổi phạm vi, dữ liệu |
+| 16/12/2026 | Dev | Bảng giá (F-05) đổi từ dạng bảng sang bố cục poster theo ảnh mẫu người dùng gửi: 3 thẻ gói (Zone 1, Zone 2–5, combo) so le đè lên ảnh, dịch vụ kèm theo xếp hàng bên dưới. Số liệu giá giữ nguyên |
+| 16/12/2026 | Dev | 5 zone (F-01) gộp thành một carousel dọc theo yêu cầu người dùng: bỏ tab lọc theo cơ sở, mỗi thẻ có chữ trái và ảnh cạnh chéo bên phải; khi cuộn, thẻ đang xem được ghim, thẻ kế trượt từ dưới lên phủ lên. Tên cơ sở ghi trên từng thẻ |
+| 16/12/2026 | Dev | Gắn link Google Maps riêng cho từng cơ sở (F-06): thêm nút "Chỉ đường" trên 2 thẻ cơ sở |
+| 16/12/2026 | Dev | FAQ (F-09) đổi bố cục theo ảnh mẫu người dùng gửi: cột trái là tiêu đề "Câu hỏi thường gặp", cột phải là các thẻ câu hỏi tách rời. Khối đánh giá 4,7★ thu gọn thành nhãn và dòng chữ ở cột trái. Số liệu giữ nguyên |
+| 16/12/2026 | Dev | F-06: bỏ nút "Chỉ đường trên Google Maps" chung ở đầu section (mỗi thẻ đã có nút riêng); bổ sung địa chỉ cơ sở Quận 10 (cũ): 19 Trường Sơn, Cư xá Bắc Hải |
+| 16/12/2026 | Dev | Thẻ phông/thảm (F-04) đổi bố cục theo ảnh mẫu người dùng gửi: nhãn và mẫu màu ở trên, ảnh nằm giữa khung, thanh tên – mã – giá và nút tròn ở dưới (canvas mở Zalo, phông giấy và thảm tới form đặt lịch). Giữ 5 thẻ mỗi dòng trên desktop, dữ liệu không đổi |
+| 16/12/2026 | Dev | Tiêu đề hero (F-11) thành chữ khối 3D nghiêng theo con trỏ theo mẫu DepthText người dùng gửi (`components/ui/DepthText.tsx`), thay cho hiệu ứng chữ cuộn thử trước đó. Khối màu `wood` (trang trí), mặt chữ giữ `charcoal`, không thêm thư viện |
+| 16/12/2026 | Dev | Tiêu đề khối 6 điểm mạnh (F-11) có vệt sáng lướt qua chữ theo mẫu ShinyText người dùng gửi, viết bằng CSS (`.shiny-text` trong `globals.css`), dùng màu charcoal + gold của dự án, không thêm thư viện |
+| 16/12/2026 | Dev | Hero (F-11): số "1" và ảnh giữa hạ xuống dưới header, không còn bị header cắt hoặc dính mép |
+| 16/12/2026 | Dev | Thay ảnh trái hero (phông canvas Set 030) và ảnh khối 6 điểm mạnh (Zone 4) bằng ảnh độ phân giải cao lấy từ `public/images/library/`; ảnh lookbook cũ chỉ 524×790px nên bị vỡ nét |
+| 16/12/2026 | Dev | Section 5 Zone (F-01): bỏ đoạn dẫn, tiêu đề căn giữa theo yêu cầu người dùng |
+| 16/12/2026 | Dev | 3 ảnh hero (F-11) nổi bồng bềnh như trên mặt nước (`.hero-float`, CSS), tắt khi người dùng bật giảm chuyển động |
+| 16/12/2026 | Dev | Ảnh khối 6 điểm mạnh (F-11) phóng nhẹ khi rê chuột |
+| 16/12/2026 | Dev | Khối 6 điểm mạnh (F-11): chiều cao khối và ảnh cắt chéo vừa màn hình desktop dưới header; các mục có kẻ chân chạy trái sang phải khi rê chuột |
+| 16/12/2026 | Dev | Bảng giá (F-05): tiêu đề "Bảng giá thuê studio" căn giữa theo yêu cầu người dùng |
+| 16/12/2026 | Dev | Section phông nền & thảm (F-04): bỏ đoạn dẫn, tiêu đề căn giữa theo yêu cầu người dùng |
+| 16/12/2026 | Dev | Bảng giá (F-05): thay ảnh thẻ 2 (Zone 4, cửa đỏ) và thẻ 3 (phông canvas Set 029) bằng ảnh độ phân giải cao từ `public/images/library/` |
+| 16/12/2026 | Dev | Hero (F-11): trên desktop lớn cao tối đa 1000px (gồm header) thay vì luôn bằng màn hình |
+| 16/12/2026 | Dev | Khối 6 điểm mạnh (F-11): tiêu đề căn giữa trên mobile/tablet, desktop giữ bên trái |
+| 16/12/2026 | Dev | Giảm khoảng trống giữa các section theo yêu cầu người dùng: padding dọc 32px mobile / 48px desktop (trước 60–80 / 96–120px), cập nhật rule R4 trong CLAUDE.md |
+| 16/12/2026 | Dev | Khối 6 điểm mạnh (F-11): trên mobile/tablet ảnh là khung chữ nhật đứng 4:5, desktop giữ dải ảnh cắt chéo |
+| 16/12/2026 | Dev | Hiệu ứng phản quang (theo ReflectiveCard của React Bits, viết lại bằng TypeScript + WebGL, không thêm thư viện) cho thẻ đánh giá (F-09) và ảnh khối đặt lịch (F-03): nghiêng theo con trỏ, vệt sáng quét; tôn trọng giảm chuyển động |
+| 16/12/2026 | Dev | Form đặt lịch (F-03): thêm ô "Tôi đồng ý để 14 Concept liên hệ xác nhận lịch; thông tin được bảo mật", bắt buộc tích mới gửi được |

@@ -1,133 +1,107 @@
 import Image from 'next/image'
 import type { CSSProperties } from 'react'
-import Container from '@/components/ui/Container'
-import SectionHeading from '@/components/ui/SectionHeading'
-import { ArrowUpRight, Star } from '@/components/ui/Icons'
-import { paperColors } from '@/data/backdrops'
-import { site } from '@/data/site'
 import { usps, type UspIcon } from '@/data/usp'
-import { zones } from '@/data/zones'
-import { formatDecimal, formatVND } from '@/lib/format'
 import { nb } from '@/lib/typography'
 
-/**
- * Bento: mỗi ô mang nội dung thật thay cho icon trang trí (ảnh 5 zone, giá, dải màu phông,
- * điểm Google). Ô 2×2 cho "5 zone"; lưới 4 cột desktop → 2 cột tablet → 1 cột mobile.
- */
-const span: Record<UspIcon, string> = {
-  zones: 'sm:col-span-2 lg:col-span-2 lg:row-span-2',
-  canvas: '',
-  light: '',
-  star: 'sm:col-span-2 lg:col-span-2',
-  makeup: 'lg:col-span-2',
-  parking: 'lg:col-span-2',
-}
-const order: UspIcon[] = ['zones', 'canvas', 'light', 'star', 'makeup', 'parking']
+const delay = (ms: number) => ({ '--reveal-delay': `${ms}ms` }) as CSSProperties
 
-/** Section 2 – 6 điểm mạnh & ưu đãi. Nền trắng sáng, padding 64 / 104px. */
+const details: UspIcon[] = ['canvas', 'light', 'makeup', 'parking']
+
+/** Thanh điều hướng 3 đoạn vát chéo, đậm dần về phía CTA đặt lịch */
+const links = [
+  { label: 'Xem 5 Zone', href: '#khong-gian', tone: 'bg-ink-soft' },
+  { label: 'Phông nền', href: '#phong-nen', tone: 'bg-charcoal' },
+  { label: 'Đặt lịch', href: '#dat-lich', tone: 'bg-navy' },
+]
+
+/**
+ * Section 2 – 6 điểm mạnh & ưu đãi. Bố cục hồ sơ tạp chí: tiêu đề góc trái chạm vào
+ * dải ảnh màu cắt chéo, nội dung ở cột phải, thanh 3 đoạn vát chéo đè lên chân ảnh.
+ * Desktop: cả khối (và dải ảnh) cao vừa phần màn hình dưới header 72px, tối thiểu 560px, tối đa 1000px.
+ * Mobile/tablet: xếp dọc, ảnh là khung chữ nhật đứng 4:5 (không cắt chéo), giữ thanh vát.
+ */
 export default function Usp() {
   const byIcon = Object.fromEntries(usps.map((u) => [u.icon, u])) as Record<UspIcon, (typeof usps)[number]>
-  const zone1Price = zones.find((z) => z.slug === 'zone-1')?.pricePerHour
 
   return (
-    <section aria-labelledby="usp-title" className="bg-paper py-16 lg:py-26">
-      <Container>
-        <SectionHeading
+    <section aria-labelledby="usp-title" className="overflow-hidden bg-paper">
+      <div className="relative mx-auto w-full max-w-[2200px] px-5 py-16 sm:px-8 lg:flex lg:min-h-[clamp(560px,calc(100svh-72px),1000px)] lg:flex-col lg:px-12 lg:pt-24 lg:pb-16 xl:px-16 2xl:px-24">
+        <h2
           id="usp-title"
-          title="Một thương hiệu, nhiều không gian để sáng tạo"
-          intro="Từ photographer, local brand đến người làm content: mọi thứ cần cho buổi chụp đã có sẵn tại studio."
-        />
+          data-reveal="up"
+          className="relative z-10 text-center text-[clamp(1.875rem,1.25rem+2vw,4rem)] leading-[1.12] font-semibold tracking-[-0.03em] lg:absolute lg:top-24 lg:text-left lg:text-[clamp(1.75rem,2.8vw,3.75rem)]"
+        >
+          {/* Vệt sáng lướt qua chữ, chạy liền mạch trên cả 3 dòng */}
+          <span className="shiny-text mx-auto lg:mx-0">
+            <span className="block">Một thương hiệu, </span>
+            <span className="block">nhiều không gian </span>
+            <span className="block">để sáng tạo</span>
+          </span>
+        </h2>
 
-        <ul className="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4 lg:gap-8">
-          {order.map((key, i) => {
-            const u = byIcon[key]
-            const tone = key === 'makeup' ? 'border-beige bg-beige text-charcoal' : 'border-line bg-cream/70'
-            const muted = key === 'makeup' ? 'text-charcoal' : 'text-ink-soft'
-            const textOnly = key === 'makeup' || key === 'parking' || key === 'zones'
-            return (
-              <li
-                key={key}
-                data-reveal="up"
-                style={{ '--reveal-delay': `${(i % 4) * 90}ms` } as CSSProperties}
-                className={`relative flex flex-col overflow-hidden rounded-md border p-6 sm:p-7 xl:p-9 ${tone} ${span[key]}`}
-              >
-                {/* Ô giá: con số lớn kiểu Swiss */}
-                {key === 'light' && zone1Price && (
-                  <p className="text-[clamp(2rem,1.4rem+1.6vw,3rem)] leading-none font-semibold tracking-[-0.04em]">
-                    {formatVND(zone1Price)}
-                    <span className="ml-1 text-base font-medium tracking-normal text-ink-soft">/giờ</span>
-                  </p>
-                )}
+        {/* Mobile/tablet: khung chữ nhật đứng. Desktop: dải ảnh cắt chéo. Giữ nguyên màu gốc */}
+        <div
+          data-reveal="blur"
+          className="relative mx-auto mt-6 aspect-[4/5] max-w-[32rem] lg:absolute lg:inset-y-0 lg:left-[10%] lg:mx-0 lg:mt-0 lg:aspect-auto lg:w-[48%] lg:max-w-none"
+        >
+          <div className="group absolute inset-0 overflow-hidden rounded-[6px] bg-sand lg:rounded-none lg:[clip-path:polygon(36%_0,100%_0,64%_100%,0_100%)]">
+            {/* Rê chuột: phóng nhẹ. Đặt ở lớp bọc vì ảnh đã dùng transform cho reveal-zoom.
+                Mobile/tablet: nới sang trái 19% để cắt mảng tường xám mờ ở mép trái ảnh gốc */}
+            <div className="absolute inset-y-0 right-0 -left-[19%] transition-[scale] duration-700 ease-(--ease-editorial) motion-safe:group-hover:scale-[1.06] lg:left-0">
+              <Image
+                src="/images/site/usp/zone-4.jpg"
+                alt="Zone 4 tại 14 Concept: vách gạch mosaic, bục trắng và nắng tự nhiên trên sàn"
+                fill
+                sizes="(min-width: 1024px) 48vw, (min-width: 560px) 610px, 115vw"
+                className="reveal-zoom object-cover object-[50%_60%] lg:object-[50%_35%]"
+              />
+            </div>
+          </div>
+        </div>
 
-                {/* Ô phông: dải màu phông giấy thật */}
-                {key === 'canvas' && (
-                  <div className="flex h-8 overflow-hidden rounded-sm ring-1 ring-charcoal/10" aria-hidden>
-                    {paperColors.slice(0, 10).map((c) => (
-                      <span key={c} className="flex-1" style={{ background: c }} />
-                    ))}
-                  </div>
-                )}
+        {/* Cột nội dung */}
+        <div className="relative z-10 mt-8 lg:mt-0 lg:ml-[57%] lg:flex lg:flex-1 lg:flex-col">
+          <div className="mt-8 lg:my-auto lg:py-10">
+            <div data-reveal="up" style={delay(90)}>
+              <h3 className="text-h3 font-semibold">{nb(byIcon.zones.title)}</h3>
+              <p className="mt-3 max-w-[40rem] leading-relaxed text-ink-soft 2xl:text-lg">{nb(byIcon.zones.body)}</p>
+            </div>
 
-                {/* Ô đánh giá: số liệu thật */}
-                {key === 'star' && (
-                  <p className="flex items-end gap-3">
-                    <span className="text-[clamp(2.5rem,1.8rem+2vw,3.75rem)] leading-[0.85] font-semibold tracking-[-0.045em]">
-                      {formatDecimal(site.rating.score)}
-                    </span>
-                    <span className="flex gap-0.5 pb-1 text-wood" aria-hidden>
-                      {Array.from({ length: 5 }, (_, s) => (
-                        <Star key={s} className="size-4" />
-                      ))}
-                    </span>
-                  </p>
-                )}
+            <ul className="mt-7 grid gap-x-8 gap-y-2 border-t border-line pt-4 sm:grid-cols-2 lg:gap-x-6 xl:gap-x-10">
+              {details.map((key, i) => (
+                <li key={key} data-reveal="up" style={delay(160 + i * 70)}>
+                  {/* Rê chuột: kẻ chân chạy từ trái sang phải, rời chuột thì rút tiếp về bên phải */}
+                  <h3 className="relative py-3 font-semibold tracking-[-0.01em] after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-right after:scale-x-0 after:bg-navy after:transition-[scale] after:duration-500 after:ease-(--ease-editorial) hover:after:origin-left hover:after:scale-x-100 motion-reduce:after:transition-none 2xl:text-lg">
+                    {nb(byIcon[key].title)}
+                  </h3>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
 
-                <h3
-                  className={
-                    key === 'zones'
-                      ? 'text-[clamp(1.5rem,1.1rem+1.2vw,2.5rem)] leading-tight font-semibold tracking-[-0.03em]'
-                      : `text-h3 font-semibold ${textOnly ? '' : 'mt-6 lg:mt-8'}`
-                  }
+        {/* Thanh vát chéo: các đoạn chồng mép 1rem để khít nhau. Dùng reveal "blur" (dịch ít) vì thanh nằm sát đáy màn hình,
+            dịch 40px như "up" thì chưa đủ điều kiện hiện khi khối vừa khít màn hình */}
+        <nav
+          aria-label="Đi nhanh tới nội dung chính"
+          data-reveal="blur"
+          style={delay(200)}
+          className="relative z-10 mt-10 lg:mt-0 lg:ml-[19%]"
+        >
+          <ul className="flex">
+            {links.map((l, i) => (
+              <li key={l.href} className={`flex-1 ${i > 0 ? '-ml-4' : ''}`}>
+                <a
+                  href={l.href}
+                  className={`flex min-h-13 items-center justify-center px-5 text-sm font-medium whitespace-nowrap text-cream transition-[filter] duration-200 [clip-path:polygon(1rem_0,100%_0,calc(100%-1rem)_100%,0_100%)] hover:brightness-125 focus-visible:-outline-offset-6! focus-visible:outline-cream! active:brightness-90 sm:text-[0.9375rem] ${l.tone}`}
                 >
-                  {nb(u.title)}
-                </h3>
-                <p className={`mt-3 max-w-[32rem] text-[0.9375rem] leading-relaxed xl:text-base ${muted}`}>{nb(u.body)}</p>
-
-                {key === 'star' && (
-                  <a
-                    href={site.googleMapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-3 inline-flex min-h-11 items-center gap-1.5 self-start text-sm font-medium underline decoration-ink-soft/50 underline-offset-4 transition-colors duration-150 hover:decoration-charcoal active:opacity-80"
-                  >
-                    Đọc đánh giá trên Google Maps
-                    <ArrowUpRight className="size-4" />
-                  </a>
-                )}
-
-                {/* Ô lớn: 5 ảnh zone, đặt sát đáy ô */}
-                {key === 'zones' && (
-                  <ul className="mt-8 grid grid-cols-5 gap-2 lg:mt-10 lg:flex-1 lg:grid-cols-6 lg:grid-rows-2 lg:gap-3" aria-label="5 zone concept">
-                    {zones.map((z, zi) => (
-                      <li key={z.slug} className={`flex flex-col ${zi < 3 ? 'lg:col-span-2' : 'lg:col-span-3'}`}>
-                        <div className="relative aspect-3/4 overflow-hidden rounded-sm bg-paper lg:aspect-auto lg:min-h-40 lg:flex-1">
-                          <Image src={z.image} alt={z.imageAlt} fill sizes="(min-width: 1024px) 16vw, 18vw" className="object-cover" />
-                          {z.isNew && (
-                            <span className="absolute top-1 left-1 rounded-xs bg-navy px-1 py-px text-[0.5625rem] font-semibold text-white uppercase">
-                              Mới
-                            </span>
-                          )}
-                        </div>
-                        <p className="mt-1.5 text-[0.6875rem] font-medium sm:text-xs">{z.name}</p>
-                      </li>
-                    ))}
-                  </ul>
-                )}
+                  {l.label}
+                </a>
               </li>
-            )
-          })}
-        </ul>
-      </Container>
+            ))}
+          </ul>
+        </nav>
+      </div>
     </section>
   )
 }

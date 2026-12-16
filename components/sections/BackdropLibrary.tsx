@@ -2,6 +2,8 @@
 
 import Image from 'next/image'
 import { useState, type CSSProperties, type ReactNode } from 'react'
+import ContactLink from '@/components/ui/ContactLink'
+import { ArrowRight, ArrowUpRight } from '@/components/ui/Icons'
 import {
   availabilityLabels,
   backdrops,
@@ -56,7 +58,7 @@ export default function BackdropLibrary() {
       </p>
 
       {shown.length > 0 ? (
-        <ul key={`${color}-${service}`} className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-5 lg:gap-8">
+        <ul key={`${color}-${service}`} className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-5 lg:gap-4 xl:gap-6">
           {shown.map((b, i) => (
             <li key={b.id} className="card-in flex" style={{ '--d': `${Math.min(i, 6) * 60}ms` } as CSSProperties}>
               {b.kind === 'paper' ? <PaperCard b={b} /> : b.kind === 'canvas' ? <CanvasCard b={b} /> : <CarpetCard b={b} />}
@@ -101,92 +103,111 @@ function Chip({
   )
 }
 
-function Meta({ title, sub, price, tag }: { title: string; sub: ReactNode; price: string; tag: string }) {
+/**
+ * Khung thẻ sản phẩm: nhãn dịch vụ (trái) + mẫu màu (phải) ở trên, ảnh nằm lọt giữa nền trung tính,
+ * thanh tên – mã – giá kèm nút tròn ở dưới. Thanh nằm ngoài ảnh để không che mặt thảm/phông.
+ */
+function ProductCard({
+  b,
+  title,
+  sub,
+  price,
+  swatches,
+  children,
+}: {
+  b: Backdrop
+  title: string
+  sub: string
+  price: string
+  /** Mẫu màu: trên góc thẻ ở màn hình lớn, trên góc ảnh ở thẻ hẹp */
+  swatches?: ReactNode
+  children: ReactNode
+}) {
+  const action =
+    'relative flex size-9 shrink-0 items-center justify-center rounded-full bg-beige text-charcoal transition-[color,background-color,transform] duration-150 after:absolute after:-inset-1 hover:bg-navy hover:text-white active:scale-95 motion-reduce:transition-none'
+
+  const [amount, unit] = price.split('/')
+
   return (
-    <div className="flex flex-1 flex-col pt-4">
-      <h3 className="text-base font-semibold sm:text-[1.0625rem]">{nb(title)}</h3>
-      <div className="mt-1 text-sm text-ink-soft">{sub}</div>
-      <div className="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-2 pt-3">
-        <span className="rounded-sm bg-beige px-2 py-1 text-xs font-medium text-charcoal">{tag}</span>
-        <span className={`text-sm font-semibold whitespace-nowrap ${price === 'Miễn phí' ? 'text-wood-deep' : ''}`}>{price}</span>
+    <article className="group flex w-full flex-col rounded-md border border-line bg-cream p-2 transition-colors duration-200 hover:border-ink-soft/50 sm:p-3">
+
+      <div className="relative mx-auto my-3 aspect-4/5 w-full overflow-hidden rounded-sm sm:my-4 sm:w-5/6">
+        {children}
+        {swatches && <div className="absolute right-2 bottom-2 flex -space-x-1.5 xl:hidden">{swatches}</div>}
       </div>
-    </div>
+
+      <div className="flex flex-1 flex-col rounded-sm bg-paper p-3">
+        <h3 className="text-[0.9375rem] font-semibold sm:text-base">{nb(title)}</h3>
+        <p className="mt-0.5 text-xs wrap-break-word text-ink-soft tabular-nums sm:text-[0.8125rem]">{sub}</p>
+        <div className="mt-auto flex items-center justify-between gap-2 pt-2">
+          <span className={`min-w-0 text-sm leading-tight font-semibold ${b.price === 0 ? 'text-wood-deep' : ''}`}>
+            {amount}
+            {/* Thẻ hẹp: đơn vị xuống dòng để không đẩy nút ra ngoài khung */}
+            {unit && <span className="inline-block">/{unit}</span>}
+          </span>
+          {b.kind === 'canvas' ? (
+            <ContactLink channel="zalo" aria-label={`Hỏi giá ${title} qua Zalo`} className={action}>
+              <ArrowUpRight className="size-4" />
+            </ContactLink>
+          ) : (
+            <a href="#dat-lich" aria-label={`Đặt lịch dùng ${title}`} className={action}>
+              <ArrowRight className="size-4" />
+            </a>
+          )}
+        </div>
+      </div>
+    </article>
   )
 }
 
+const photoClass =
+  'object-cover transition-transform duration-[1.2s] ease-(--ease-editorial) group-hover:scale-[1.04] motion-reduce:transform-none'
+const photoSizes = '(min-width: 1024px) 17vw, 45vw'
+const swatchClass = 'relative size-7 xl:size-6 min-[1400px]:size-7 overflow-hidden rounded-full ring-2 ring-cream'
+
 function PaperCard({ b }: { b: Extract<Backdrop, { kind: 'paper' }> }) {
   return (
-    <article className="flex w-full flex-col rounded-md transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:transform-none">
-      <div className="grid aspect-4/5 grid-cols-4 gap-1 overflow-hidden rounded-md border border-line bg-paper p-1.5">
+    <ProductCard b={b} title={b.name} sub={`${b.colors.length} màu trơn tại studio`} price={formatPrice(b.price)}>
+      <div className="grid size-full grid-cols-4 gap-1">
         {b.colors.map((c) => (
           <span key={c} className="rounded-xs" style={{ background: c }} aria-hidden />
         ))}
-        <span className="col-span-3 flex items-center justify-center rounded-xs bg-charcoal px-2 text-center text-[0.6875rem] leading-tight font-medium text-cream sm:text-xs">
+        <span className="col-span-3 flex items-center justify-center rounded-xs bg-charcoal px-1 text-center text-[0.6875rem] leading-tight font-medium text-cream">
           Cập nhật liên tục
         </span>
       </div>
-      <Meta
-        title={b.name}
-        sub={`${b.colors.length} màu trơn tại studio`}
-        price={formatPrice(b.price)}
-        tag={availabilityLabels[b.availability[0]]}
-      />
-    </article>
+    </ProductCard>
   )
 }
 
 function CanvasCard({ b }: { b: Extract<Backdrop, { kind: 'canvas' }> }) {
   return (
-    <article className="group flex w-full flex-col rounded-md transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:transform-none">
-      <div className="relative aspect-4/5 overflow-hidden rounded-md border border-line bg-paper">
-        <Image
-          src={b.image}
-          alt={`Mẫu chụp trên phông canvas ${b.name}`}
-          fill
-          sizes="(min-width: 1024px) 20vw, 50vw"
-          className="object-cover transition-transform duration-[1.2s] ease-(--ease-editorial) group-hover:scale-[1.04]"
-        />
-        <div className="absolute right-2.5 bottom-2.5 flex gap-1.5 sm:right-3 sm:bottom-3">
-          {b.swatches.map((s, i) => (
-            <span key={s} className="relative size-9 overflow-hidden rounded-sm ring-2 ring-paper sm:size-11">
-              <Image src={s} alt={`Vân màu ${b.codes[i] ?? b.codes[0]}`} fill sizes="44px" className="object-cover" />
-            </span>
-          ))}
-        </div>
-      </div>
-      <Meta
-        title={`Canvas ${b.name}`}
-        sub={<span className="tabular-nums">Mã {b.codes.join(' · ')}</span>}
-        price={formatPrice(b.price)}
-        tag={availabilityLabels[b.availability[0]]}
-      />
-    </article>
+    <ProductCard
+      b={b}
+      title={`Canvas ${b.name}`}
+      sub={`Mã ${b.codes.join(' · ')}`}
+      price={formatPrice(b.price)}
+      swatches={b.swatches.map((s, i) => (
+        <span key={s} className={swatchClass}>
+          <Image src={s} alt={`Vân màu ${b.codes[i] ?? b.codes[0]}`} fill sizes="28px" className="object-cover" />
+        </span>
+      ))}
+    >
+      <Image src={b.image} alt={`Mẫu chụp trên phông canvas ${b.name}`} fill sizes={photoSizes} className={photoClass} />
+    </ProductCard>
   )
 }
 
 function CarpetCard({ b }: { b: Extract<Backdrop, { kind: 'carpet' }> }) {
   return (
-    <article className="group flex w-full flex-col rounded-md transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:transform-none">
-      <div className="relative aspect-4/5 overflow-hidden rounded-md border border-line bg-paper">
-        <Image
-          src={b.image}
-          alt={`${b.name} trải sàn trước phông trắng`}
-          fill
-          sizes="(min-width: 1024px) 20vw, 50vw"
-          className="object-cover transition-transform duration-[1.2s] ease-(--ease-editorial) group-hover:scale-[1.04]"
-        />
-        <span
-          className="absolute right-2.5 bottom-2.5 size-9 rounded-full ring-2 ring-paper sm:right-3 sm:bottom-3 sm:size-11"
-          style={{ background: b.swatch }}
-          aria-hidden
-        />
-      </div>
-      <Meta
-        title={b.name}
-        sub={`Thảm / sàn màu · ${b.size}`}
-        price={formatPrice(b.price, b.priceUnit)}
-        tag={availabilityLabels[b.availability[0]]}
-      />
-    </article>
+    <ProductCard
+      b={b}
+      title={b.name}
+      sub={`Thảm / sàn màu · ${b.size}`}
+      price={formatPrice(b.price, b.priceUnit)}
+      swatches={<span className={swatchClass} style={{ background: b.swatch }} aria-hidden />}
+    >
+      <Image src={b.image} alt={`${b.name} trải sàn trước phông trắng`} fill sizes={photoSizes} className={photoClass} />
+    </ProductCard>
   )
 }

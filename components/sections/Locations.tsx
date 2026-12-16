@@ -1,41 +1,26 @@
 import Image from 'next/image'
 import type { CSSProperties } from 'react'
 import Container from '@/components/ui/Container'
-import { buttonClass } from '@/components/ui/Button'
 import ContactLink from '@/components/ui/ContactLink'
 import SectionHeading from '@/components/ui/SectionHeading'
-import { ArrowUpRight, Car, Pin, Zalo } from '@/components/ui/Icons'
+import { Car, Pin, Zalo } from '@/components/ui/Icons'
 import { locations } from '@/data/locations'
-import { site } from '@/data/site'
-import { nb } from '@/lib/typography'
+
+const linkClass =
+  'inline-flex min-h-11 items-center gap-2 border-b border-charcoal/40 text-[0.9375rem] font-medium transition-colors duration-150 hover:border-charcoal active:opacity-80'
 
 /**
- * Section 8 – 2 cơ sở & đậu xe (F-06). Nền trắng sáng, padding 60 / 96px.
- * TODO(data): khi có địa chỉ + link Maps từng cơ sở → thêm Google Maps embed cho mỗi thẻ.
+ * Section 8 – 2 cơ sở & đậu xe (F-06). Nền trắng sáng, padding 32 / 48px.
+ * TODO(data): khi có địa chỉ cơ sở Tân Bình → thêm Google Maps embed cho mỗi thẻ.
  */
 export default function Locations() {
   return (
-    <section id="lien-he" aria-labelledby="locations-title" className="bg-paper py-15 lg:py-24">
+    <section id="lien-he" aria-labelledby="locations-title" className="bg-paper py-8 lg:py-12">
       <Container>
         <SectionHeading
           id="locations-title"
           title="Hai cơ sở, dễ tìm và có chỗ đậu xe"
-          aside={
-            <div>
-              <p className="max-w-[36rem] text-lead text-ink-soft">
-                {nb('Zone 1–3 tại Tân Bình, Zone 4–5 tại Quận 10 (cũ). Thuận tiện cho khách ở Tân Phú, Phú Nhuận, Gò Vấp.')}
-              </p>
-              <a
-                href={site.googleMapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={buttonClass('primary', 'mt-6')}
-              >
-                Chỉ đường trên Google Maps
-                <ArrowUpRight className="size-4" />
-              </a>
-            </div>
-          }
+          intro="Zone 1–3 tại Tân Bình, Zone 4–5 tại Quận 10 (cũ). Thuận tiện cho khách ở Tân Phú, Phú Nhuận, Gò Vấp."
         />
 
         <ul className="grid gap-5 md:grid-cols-2 lg:gap-8">
@@ -70,13 +55,24 @@ export default function Locations() {
                     </li>
                   </ul>
                 </div>
-                <ContactLink
-                  channel="zalo"
-                  className="inline-flex min-h-11 shrink-0 items-center gap-2 self-start border-b border-charcoal/40 text-[0.9375rem] font-medium transition-colors duration-150 hover:border-charcoal active:opacity-80 lg:self-auto"
-                >
-                  <Zalo className="size-6 text-navy" />
-                  Nhận định vị qua Zalo
-                </ContactLink>
+                <div className="flex shrink-0 flex-col items-start gap-2">
+                  {l.mapUrl && (
+                    <a
+                      href={l.mapUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Chỉ đường đến ${l.name} trên Google Maps`}
+                      className={linkClass}
+                    >
+                      <Pin className="size-6 text-navy" />
+                      Chỉ đường
+                    </a>
+                  )}
+                  <ContactLink channel="zalo" className={linkClass}>
+                    <Zalo className="size-6 text-navy" />
+                    Nhận định vị qua Zalo
+                  </ContactLink>
+                </div>
               </div>
             </li>
           ))}
