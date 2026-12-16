@@ -24,10 +24,11 @@ export const site = {
   },
 } as const
 
+/** Thứ tự phải khớp thứ tự các khối trên trang chủ. Dùng cho header, menu mobile và footer. */
 export const nav = [
   { label: 'Không gian 5 Zone', href: '#khong-gian' },
-  { label: 'Phông nền & Thảm', href: '#phong-nen' },
   { label: 'Bảng giá', href: '#bang-gia' },
+  { label: 'Phông nền & Thảm', href: '#phong-nen' },
   { label: 'Đặt lịch', href: '#dat-lich' },
   { label: 'Liên hệ', href: '#lien-he' },
 ] as const

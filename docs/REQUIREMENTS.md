@@ -366,3 +366,4 @@ Khi chưa có, **không tự bịa**. Hiển thị placeholder trung tính ("Li�
 | 16/12/2026 | Dev | Khối 6 điểm mạnh (F-11): trên mobile/tablet ảnh là khung chữ nhật đứng 4:5, desktop giữ dải ảnh cắt chéo |
 | 16/12/2026 | Dev | Hiệu ứng phản quang (theo ReflectiveCard của React Bits, viết lại bằng TypeScript + WebGL, không thêm thư viện) cho thẻ đánh giá (F-09) và ảnh khối đặt lịch (F-03): nghiêng theo con trỏ, vệt sáng quét; tôn trọng giảm chuyển động |
 | 16/12/2026 | Dev | Form đặt lịch (F-03): thêm ô "Tôi đồng ý để 14 Concept liên hệ xác nhận lịch; thông tin được bảo mật", bắt buộc tích mới gửi được |
+| 16/12/2026 | Dev | Menu header và mục Khám phá ở footer (F-12): xếp lại đúng thứ tự khối trên trang, Bảng giá đứng trước Phông nền & Thảm |
